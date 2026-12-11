@@ -1,52 +1,88 @@
 # Open Megarocket
 
-**A community-built, open-source CAD replica of SpaceX's Starship and Super Heavy — for scale models, display pieces and hobby builds.**
+**A community-built, open-source CAD replica of SpaceX's Starship and Super Heavy, with its launch tower. Made for scale models, display pieces and hobby builds.**
 
-> Open Megarocket is an independent fan project. It is **not affiliated with, endorsed by, or connected to SpaceX**. "Starship", "Super Heavy" and "Raptor" are trademarks of Space Exploration Technologies Corp. and are used here only to describe what this replica represents. No SpaceX logos or proprietary data are used.
+> Open Megarocket is an independent fan project. It is **not affiliated with, endorsed by, or connected to SpaceX**. "Starship", "Super Heavy", "Raptor" and "Mechazilla" are trademarks or names of Space Exploration Technologies Corp. They are used here only to describe what this replica represents. No SpaceX logos, markings or proprietary data are used.
 
----
+<img src="cad/ground/tower/pad2-tower.png" alt="V3 stack on the launch mount next to the tower" width="300" align="right">
 
-## What we are building
+## Built from public information only
 
-One shared, parametric **1:1 master model** of the full stack — booster, ship, engines (outer shape) and the launch tower — built entirely from **public sources**. Every scale kit (1:200, 1:100, 1:72…) is generated from that master, so a correction made once reaches every kit.
+Everything here was built from **public sources**:
 
-| Subsystem | Folder | Status |
+- published figures: SpaceX's own public statements, FAA filings, and press and encyclopedia articles
+- **measurements taken from publicly available photos**, scaled against known sizes such as the 9 m hull diameter
+
+The photos themselves are **linked, never copied** into the repository. Every number lives in [`reference/dimensions.toml`](reference/dimensions.toml), together with:
+
+- **where it came from**
+- **its status:**
+  - `sourced`: a public source states it
+  - `derived`: computed from other values
+  - `unverified`: an estimate that still needs checking
+
+No leaked, confidential or proprietary material is accepted. See [SOURCING.md](SOURCING.md).
+
+The first prototype models (V3 stack and Pad 2 tower) were drafted with AI assistance (Claude) and checked numerically: dimensions, volumes, clearances and rebuilds. Treat every `unverified` value as a best guess that is waiting for your measurement.
+
+## What exists today
+
+| Model | Folder | Status |
 |---|---|---|
-| Full-stack envelope (proportions reference) | [`cad/stack`](cad/stack) | ✅ first version |
-| Super Heavy booster | [`cad/booster`](cad/booster) | 🟡 looking for contributors |
-| Ship | [`cad/ship`](cad/ship) | 🟡 looking for contributors |
-| Engines (outer shape only) | [`cad/engines`](cad/engines) | 🟡 looking for contributors |
-| Launch tower & mount | [`cad/ground`](cad/ground) | 🟡 looking for contributors |
+| **Starship V3 full stack**: booster with 33 engine bells, vented hot-stage ring and 3 grid fins; ship with 6 bells, nosecone, 4 flaps and heat shield | [`cad/stack`](cad/stack) | ✅ prototype v0.1 |
+| **Launch tower, Pad 2 style**: truss tower, chopsticks, ship QD arm, launch mount, pad and flame trench | [`cad/ground/tower`](cad/ground/tower) | ✅ prototype v0.1 |
+| Detailed booster parts (chines, raceways, catch points…) | [`cad/booster`](cad/booster) | 🟡 looking for contributors |
+| Detailed ship parts (tiles, docking ports, flap hinges…) | [`cad/ship`](cad/ship) | 🟡 looking for contributors |
+| Engine outer shapes | [`cad/engines`](cad/engines) | 🟡 looking for contributors |
+| Printable scale kits (1:200 first) | [`scales`](scales) | 🟡 planned |
 
-See the [roadmap](docs/ROADMAP.md) for milestones.
+**Status:** 8 of 22 reference values are sourced, 1 is derived, and 13 still need measuring. See the [roadmap](docs/ROADMAP.md) for the milestones.
 
-## Ground rules (short version)
+## How the project is built (and how you can add to it)
 
-1. **Public sources only.** Every dimension in [`reference/dimensions.toml`](reference/dimensions.toml) cites where it came from. No leaked or proprietary drawings — ever. See [SOURCING.md](SOURCING.md).
-2. **Outer shape, not rocket engineering.** We model what the vehicle looks like. No propulsion internals or performance data. See [SAFETY.md](SAFETY.md).
-3. **One master, one frame.** 1:1 scale, millimetres, one shared coordinate system. See [docs/conventions.md](docs/conventions.md).
-4. **Be kind.** See the [Code of Conduct](CODE_OF_CONDUCT.md).
+```
+reference/dimensions.toml  ──▶  build_*.py generators  ──▶  *.json command scripts  ──▶  SolidCraft models (.sc)
+  numbers + sources              shapes from numbers          rebuild from scratch          STEP / STL exports
+```
+
+1. **Measure:** improve a number in `reference/dimensions.toml`. No CAD needed. This is the most valuable thing you can do right now: see the [photo measuring guide](docs/guides/measuring-from-photos.md).
+2. **Model:** change the shapes in a `build_*.py` generator, or add a new part model in the right `cad/` folder.
+3. **Check:** CI checks every pull request. It confirms that the reference file is valid and that the committed model scripts still match the numbers.
+4. **Release:** maintainers tag snapshots, and each release carries STEP files for download.
+
+Because every size flows from one file, a corrected measurement updates the stack, the tower and every future scale kit at once.
 
 ## Get involved
 
-- 🧩 **Model a part** — pick an issue labelled [`good first part`](../../labels/good%20first%20part).
-- 📏 **Improve a dimension** — open a *Dimension correction* issue with your source.
-- 🖨️ **Print a kit** — share your build with a *Print report*.
-- 💬 **Discuss** — design questions go in GitHub Discussions.
+- 📏 **Measure a dimension:** pick an issue labelled [`dimension`](../../labels/dimension). Many are also [`good first issue`](../../labels/good%20first%20issue).
+- 🧩 **Model a part:** pick an issue labelled [`good first part`](../../labels/good%20first%20part).
+- 🖨️ **Print a model:** share your build with a *Print report* issue.
+- 💬 **Discuss:** ideas and questions go in [Discussions](../../discussions).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first pull request.
+
+## Ground rules (short version)
+
+1. **Public sources only.** Every value cites its source. See [SOURCING.md](SOURCING.md).
+2. **Outer shape, not rocket engineering.** We model what the vehicles look like, with no propulsion internals or performance data. See [SAFETY.md](SAFETY.md).
+3. **One master, one frame.** 1:1 scale, millimetres, one shared coordinate system. See [docs/conventions.md](docs/conventions.md).
+4. **Be kind.** See the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Repository layout
 
 ```
-reference/   dimensions.toml — the single source of truth, every value with a source
-cad/         parametric source models, one folder per subsystem
+reference/   dimensions.toml: the single source of truth, every value with a source
+cad/         parametric source models and their generators, one folder per subsystem
 variants/    differences between vehicle versions (V1, V2, V3…)
 scales/      print-ready kits generated from the 1:1 master
-exports/     STEP / STL / 3MF generated by CI — never edited by hand
-docs/        conventions, roadmap, guides
-scripts/     checks and build tooling used locally and in CI
+exports/     STEP / STL / 3MF generated for releases, never edited by hand
+docs/        conventions, roadmap, guides, decision records
+scripts/     checks and tooling used locally and in CI
 ```
+
+## Tools
+
+The models are built in [SolidCraft](https://github.com/tangency-labs/solidcraft): parametric CAD that can be driven by command scripts. Every model can be rebuilt from its `.json` script, and the `.step` files in each release open in any CAD program (FreeCAD, Fusion, Onshape, SolidWorks…).
 
 ## Licences
 
@@ -54,6 +90,6 @@ scripts/     checks and build tooling used locally and in CI
 |---|---|
 | CAD and hardware files (`cad/`, `variants/`, `scales/`, `exports/`) | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
 | Documentation, renders, reference data | [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) |
-| Scripts and tooling (`scripts/`, `.github/`) | [MIT](LICENSES/MIT.txt) |
+| Scripts and tooling (`scripts/`, `.github/`, `build_*.py`) | [MIT](LICENSES/MIT.txt) |
 
-By contributing you agree your contribution is released under these licences.
+By contributing, you agree that your contribution is released under these licences.

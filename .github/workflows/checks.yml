@@ -41,6 +41,25 @@ jobs:
             exit 1
           fi
 
-  # Planned: rebuild every model in cad/ with the SolidCraft CLI, check each body
-  # is a closed solid, export STEP/STL and post renders on the PR. Added once the
-  # first subsystem models land (see docs/ROADMAP.md).
+  scripts:
+    name: Model scripts match the reference data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate every model script from reference/dimensions.toml
+        run: |
+          python3 cad/stack/build_starship_v3.py
+          python3 cad/ground/tower/build_pad2_tower.py
+      - name: Fail if a committed script is out of date
+        run: |
+          if ! git diff --exit-code --stat; then
+            echo "::error::A model script no longer matches reference/dimensions.toml."
+            echo "Run the generators above locally and commit the updated .json files."
+            exit 1
+          fi
+
+  # Planned: rebuild every model with the SolidCraft CLI (solidcraft-cli eval),
+  # check each body is a closed solid, export STEP/STL and post renders on the PR.

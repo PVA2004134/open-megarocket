@@ -23,10 +23,13 @@ Thanks for helping build the replica! This guide covers everything you need for 
 2. Make your change.
    - **Dimensions** go in `reference/dimensions.toml` — never hard-code a number in a model that belongs in the reference file.
    - **Models** go in the right `cad/<subsystem>/` folder. Commit the **editable source** (SolidCraft `.sc` and, where possible, a command script `.json` that rebuilds it). Do **not** commit files to `exports/` — CI generates them.
-3. Run the checks locally:
+3. Run the checks locally. If you changed a reference value or a generator, regenerate the model scripts and commit them too:
    ```bash
    python3 scripts/check_dimensions.py
+   python3 cad/stack/build_starship_v3.py
+   python3 cad/ground/tower/build_pad2_tower.py
    ```
+   New to measuring? Follow [docs/guides/measuring-from-photos.md](docs/guides/measuring-from-photos.md).
 4. Open a pull request using the template. Include:
    - a render or screenshot of the part,
    - the source for every new or changed dimension,

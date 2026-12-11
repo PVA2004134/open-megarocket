@@ -282,4 +282,6 @@ for name, steps in [("1-booster", stage1), ("2-hot-stage-ring", stage2),
                     ("3-grid-fins", stage3), ("4-ship", stage4),
                     ("5-flaps", stage5), ("6-heat-shield", stage6)]:
     (OUT / f"{name}.json").write_text(json.dumps({"commands": steps}, indent=1) + "\n")
+all_steps = stage1 + stage2 + stage3 + stage4 + stage5 + stage6
+(OUT.parent / "starship-v3.json").write_text(json.dumps({"commands": all_steps}, indent=1) + "\n")
 print(f"nose: {len(NOSE_PTS)} points, length {NL:.1f}; fwd flap outline {FWD}")

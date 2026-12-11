@@ -33,6 +33,8 @@ def step(command: str, **params) -> dict:
     return {"command": command, "params": params}
 
 
+CHOPSTICK_OPEN_DEG = 60  # PROVISIONAL
+
 PARAMS = [
     ("tower_height", mm("tower.height"), "reference: tower.height"),
     ("tower_lightning_rod_height", mm("tower.lightning_rod_height"), "reference (PROVISIONAL)"),
@@ -49,6 +51,7 @@ PARAMS = [
     ("chopstick_depth", "3500 mm", "PROVISIONAL: arm truss depth"),
     ("chopstick_width", "2500 mm", "PROVISIONAL: arm width"),
     ("chopstick_clearance", "750 mm", "PROVISIONAL: gap between an arm and the booster hull"),
+    ("chopstick_open_angle", f"{CHOPSTICK_OPEN_DEG} deg", "PROVISIONAL: how far each arm swings open from the catch position"),
 ]
 
 G = "-launch_mount_height"                      # ground level
@@ -123,13 +126,15 @@ steps += [
          center=["tower_offset", 0, f"{ARM_TOP} - 2500 mm"], operation="cut", targets=["Chopsticks"]),
 ]
 ARM_X0 = "-(vehicle_diameter / 2 + 3500 mm)"
-ARM_LEN = "tower_offset - tower_width / 2 - 1300 mm + vehicle_diameter / 2 + 3500 mm"
-for side, y in (("+Y", "vehicle_diameter / 2 + chopstick_clearance"),
-                ("-Y", "-(vehicle_diameter / 2 + chopstick_clearance + chopstick_width)")):
-    steps.append(step("solid.box", name=f"Chopstick arm {side}", length=ARM_LEN,
+# Each arm is its own body and ends at the carriage's front face, where it is hinged.
+CARRIAGE_FACE = "tower_offset - tower_width / 2 - 1500 mm"
+ARM_LEN = f"{CARRIAGE_FACE} + vehicle_diameter / 2 + 3500 mm"
+ARMS = ["Chopstick arm +Y", "Chopstick arm -Y"]
+for name, y in zip(ARMS, ("vehicle_diameter / 2 + chopstick_clearance",
+                          "-(vehicle_diameter / 2 + chopstick_clearance + chopstick_width)")):
+    steps.append(step("solid.box", name=name, body_name=name, length=ARM_LEN,
                       width="chopstick_width", height="chopstick_depth",
-                      corner=[ARM_X0, y, f"{ARM_TOP} - chopstick_depth"],
-                      operation="join", targets=["Chopsticks"]))
+                      corner=[ARM_X0, y, f"{ARM_TOP} - chopstick_depth"], operation="new"))
 
 # lattice windows through both arms (sketch on XZ: sketch y = -world z)
 zc = (ref["booster.length"]["value"] - ref["booster.grid_fin_drop"]["value"]
@@ -142,7 +147,7 @@ steps += [
     step("sketch.finish"),
     step("solid.cell_grid", name="Chopstick lattice", sketch="Chopstick lattice field",
          shape="square", size=1300, web=350, angle="45 deg", through_all=True,
-         direction="symmetric", clip="snap", targets=["Chopsticks"]),
+         direction="symmetric", clip="snap", targets=ARMS),
 ]
 
 # ---- ship quick disconnect arm ---------------------------------------------
@@ -179,13 +184,51 @@ steps += [
 # ---- colours ----------------------------------------------------------------
 steps += [
     step("appearance.assign", bodies=["Tower", "Ship QD arm"], color="#3a3f45"),
-    step("appearance.assign", bodies=["Chopsticks"], color="#2b2e33"),
+    step("appearance.assign", bodies=["Chopsticks"] + ARMS, color="#2b2e33"),
     step("appearance.assign", bodies=["Launch mount"], color="#8c9094"),
     step("appearance.assign", bodies=["Pad"], color="#c2bcae"),
 ]
 
-(HERE / "tower.json").write_text(json.dumps({"commands": steps}, indent=1) + "\n")
+# ---- chopstick hinges: the arms swing open about vertical axes on the carriage --
+# The tower and carriage form one grounded component; each arm is a component of its own.
+# A hinge sits at the arm's outer corner on the carriage face. Its axis points down for
+# the +Y arm and up for the -Y arm, so a positive angle opens both arms away from the
+# booster. 0 is the catch position as modelled; the -Y arm mirrors the +Y arm.
+# Joint origins take plain numbers, so the hinge points are worked out here from the
+# reference values (and the PROVISIONAL sizes in PARAMS): regenerate after changing them.
+v = lambda name: ref[name]["value"]  # noqa: E731
+hinge_x = v("tower.offset") - v("tower.width") / 2 - 1500
+hinge_y = v("vehicle.diameter") / 2 + 750 + 2500          # + chopstick_clearance + chopstick_width
+hinge_z = zc - 3500 / 2                                   # ARM_TOP - chopstick_depth / 2
+steps += [
+    step("component.create", name="Tower structure", parent="root", activate=False),
+    step("component.move_bodies", bodies=["Tower", "Chopsticks"], component="Tower structure"),
+    step("occurrence.ground", occurrence="Tower structure:1", grounded=True),
+]
+for arm in ARMS:
+    steps += [step("component.create", name=arm, parent="root", activate=False),
+              step("component.move_bodies", bodies=[arm], component=arm)]
+for arm, sy, hinge in ((ARMS[0], 1, "Chopstick hinge +Y"), (ARMS[1], -1, "Chopstick hinge -Y")):
+    point = [hinge_x, sy * hinge_y, hinge_z]
+    axis = [0, 0, -sy]
+    steps.append(step("joint.create", type="revolute", name=hinge, flip=True,
+                      limits=[[0, "chopstick_open_angle"]],
+                      a={"occurrence": "Tower structure", "point": point, "z": axis},
+                      b={"occurrence": arm, "point": point, "z": axis}))
+steps += [
+    step("joint.motion_link", a="Chopstick hinge +Y", b="Chopstick hinge -Y", ratio=1),
+    step("motion.study", name="Chopsticks open and close", steps=20,
+         keys=[{"joint": "Chopstick hinge +Y",
+                "points": [[0, 0], [10, CHOPSTICK_OPEN_DEG], [20, 0]]}]),
+]
+
+
+def write(path: pathlib.Path, data: dict) -> None:
+    # LF line endings on every OS, so a regenerated script matches the committed one.
+    path.write_text(json.dumps(data, indent=1) + "\n", newline="\n")
+
+
+write(HERE / "tower.json", {"commands": steps})
 stack = json.loads((ROOT / "cad" / "stack" / "starship-v3.json").read_text())["commands"]
-(HERE / "pad2-with-stack.json").write_text(
-    json.dumps({"commands": stack + steps}, indent=1) + "\n")
+write(HERE / "pad2-with-stack.json", {"commands": stack + steps})
 print(f"tower: {len(steps)} steps; scene: {len(stack) + len(steps)} steps")

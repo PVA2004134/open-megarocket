@@ -8,7 +8,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const stage = document.getElementById("viewer");
 const status = document.getElementById("viewer-status");
 // GLTFLoader turns spaces in node names into underscores.
-const GROUND = new Set(["Tower", "Chopsticks", "Ship_QD_arm", "Launch_mount", "Pad"]);
+const GROUND = new Set(["Tower", "Chopsticks", "Chopstick_arm_+Y", "Chopstick_arm_-Y",
+                        "Ship_QD_arm", "Launch_mount", "Pad"]);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function fail(message) {

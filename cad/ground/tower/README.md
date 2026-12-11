@@ -9,11 +9,12 @@ A first prototype of the launch and catch tower ("Mechazilla") with its launch m
 
 | File | What |
 |---|---|
-| `pad2-with-stack.sc` | SolidCraft scene: V3 stack + tower, mount and pad (19 bodies) |
-| `pad2-with-stack.json` | Script that rebuilds the whole scene (146 steps) |
+| `pad2-with-stack.sc` | SolidCraft scene: V3 stack + tower, mount and pad (21 bodies), saved with the arms closed |
+| `pad2-with-stack.json` | Script that rebuilds the whole scene (158 steps) |
 | `tower.json` | The tower steps only; run them after `cad/stack/starship-v3.json`, whose parameters they use |
 | `build_pad2_tower.py` | Generates both scripts from `reference/dimensions.toml` |
-| `pad2-tower.png`, `pad2-chopsticks.png` | Renders |
+| `pad2-tower.png`, `pad2-chopsticks.png`, `pad2-chopsticks-open.png` | Renders |
+| `pad2-chopsticks.gif` | The arms opening and closing (motion study *Chopsticks open and close*) |
 
 ## What it contains
 
@@ -26,6 +27,10 @@ A first prototype of the launch and catch tower ("Mechazilla") with its launch m
   - a carriage ring around the tower
   - two lattice-truss arms, shown closed in the catch position. Their tops sit exactly under the booster's ±Y grid fins, which rest on them.
   - The arm height is tied to `booster_length − grid_fin_drop`, so the arms follow the booster when it changes.
+  - **The arms open and close.** Each arm is a component on a vertical revolute joint (*Chopstick hinge +Y* / *−Y*) at its outer corner on the carriage face. The −Y hinge follows the +Y hinge through a motion link, so one value drives both: 0° is the catch position, and positive angles swing the arms away from the booster up to `chopstick_open_angle` (60°, PROVISIONAL). The tower and carriage are the grounded component *Tower structure*.
+  - To move them: drive *Chopstick hinge +Y* (`joint.drive`), or play the motion study *Chopsticks open and close* (0° → 60° → 0° over 20 steps).
+
+<img src="pad2-chopsticks-open.png" alt="Chopsticks swung open, seen from above" width="360" align="right">
 - **Ship quick-disconnect arm** reaching from the tower to the ship's aft section.
 - **Launch mount:** a square deck with a central opening, on four legs, as on Pad 2.
 - **Pad slab with a flame trench** that leads the exhaust away from the tower (−X).
@@ -41,6 +46,14 @@ A first prototype of the launch and catch tower ("Mechazilla") with its launch m
   - The QD arm meets the ship hull.
   - The tower clears the mount by 3 m and the hull by 11.8 m.
 - **Parameter change:** with `booster_length` set to 71 000 mm, the arms drop 1.3 m with the fins, which still rest on them, and nothing collides.
+- **Arm motion:**
+  - Each arm has 1 degree of freedom; no joint conflicts.
+  - Joining the arms does not move them: at 0° each arm's box is x −8 000…14 500, |y| 5 250…7 750, z 59 350…62 850, as modelled.
+  - At 60° the arm tips reach x 1 084.9, |y| 27 235.6, matching the hand calculation (a 22.5 m arm turned 60° about its hinge at (14 500, ±7 750)). The −Y arm mirrors the +Y arm exactly.
+  - Driving past 60° is held at the limit.
+  - **No collisions over the whole motion:** both arms against every other body (36 pairs) at 41 samples from 0° to 60° and back.
+  - The arms end at the carriage face (gap 0), so they never cut into it as they turn.
+  - With `booster_length` at 71 000 mm the arms still open to the same positions, 1.3 m lower, with no collisions.
 
 ## Sources and what is still estimated
 
@@ -48,11 +61,12 @@ A first prototype of the launch and catch tower ("Mechazilla") with its launch m
 - **Layout (qualitative):** steel truss sections, a lightning rod, two arms on a carriage driven by a winch, tracks on the arms, and a QD arm. From [Wikipedia: SpaceX Starship](https://en.wikipedia.org/wiki/SpaceX_Starship), Launch sites.
 - **Pad 2 specifics:** a square launch mount with a water-cooled deck, a flame trench, and shorter arms than Pad 1. From [spaceexplored.com, Pad A vs Pad B](https://spaceexplored.com/2025/07/28/the-key-differences-between-starships-pad-a-and-b/).
 - **Proportions:** tower width and section count were judged from [Wikimedia Commons photos](https://commons.wikimedia.org/w/index.php?search=Starbase+orbital+launch+tower&title=Special:MediaSearch&type=image).
-- **Estimated:** tower width, offset, section count, rod height, mount size and height, and the arm and carriage sizes are all marked **PROVISIONAL**. Measuring them from aerial and side photos is a good first contribution.
+- **Estimated:** tower width, offset, section count, rod height, mount size and height, the arm and carriage sizes, and the hinge position and opening angle of the arms are all marked **PROVISIONAL**. Measuring them from aerial and side photos is a good first contribution.
+- **Hinge points:** joint origins take plain numbers, so `build_pad2_tower.py` works them out from the reference values. They follow a change to `booster_length` (the hinges are vertical), but after changing `tower.offset`, `tower.width` or `vehicle.diameter`, regenerate the scripts.
 
 ## Not modelled yet
 
-- opening and closing of the arms (a joint)
+- the carriage moving up and down the tower (a slider joint)
 - the tracks on the arms
 - the booster quick-disconnect and hold-down clamps
 - the deluge plate

@@ -1,20 +1,27 @@
-## What does this change?
+<!-- Title: what changes, in plain words, for someone who hasn't read the issue.
+     Example: "Booster: add the V3 grid fins at their measured size" -->
 
-<!-- One or two sentences. Link the issue: "Closes #12" -->
+## What changes
 
-## Render / screenshot
+<!-- One or two sentences a newcomer would understand. Then link the issue: -->
 
-<!-- Drag an image of the part here. Required for model changes. -->
+Closes #
+
+## Render or screenshot
+
+<!-- Required for any model or website change: drag an image here. Before and after is best. -->
 
 ## Sources
 
-<!-- Every new or changed dimension needs a public source (SOURCING.md). -->
+<!-- Every new or changed size: a public link, or the photo you measured from and the known size you scaled against.
+     Example: booster.grid_fin_span = 3600 mm, measured from <photo link> against the 9 m hull. -->
 
-## Checklist
+## Checks I ran
 
 - [ ] `python3 scripts/check_dimensions.py` passes
-- [ ] Sizes come from `reference/dimensions.toml` (no hard-coded shared sizes)
-- [ ] 1:1 scale, millimetres, shared coordinate frame (docs/conventions.md)
-- [ ] Closed solid, named bodies and features
-- [ ] Outer shape only, no SpaceX logos or markings
-- [ ] Nothing committed to `exports/`
+- [ ] Generators re-run and any changed `.json` committed
+- [ ] Shared sizes come from `reference/dimensions.toml`
+- [ ] 1:1, millimetres, shared frame; closed solids with named bodies
+- [ ] Outer shape only; no logos or markings; nothing in `exports/`
+
+<!-- Measured numbers help reviewers: bounding box, volume, clearance to neighbouring parts. -->

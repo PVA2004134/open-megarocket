@@ -61,5 +61,15 @@ jobs:
             exit 1
           fi
 
+  bot:
+    name: Community bot tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test scripts/community/bot.test.js
+
   # Planned: rebuild every model with the SolidCraft CLI (solidcraft-cli eval),
   # check each body is a closed solid, export STEP/STL and post renders on the PR.

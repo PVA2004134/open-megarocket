@@ -1,0 +1,15 @@
+{
+  "name": "Open Megarocket",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "python3 scripts/check_dimensions.py",
+  "forwardPorts": [8765],
+  "portsAttributes": { "8765": { "label": "Website preview" } },
+  "customizations": {
+    "vscode": { "extensions": ["tamasfe.even-better-toml", "ms-python.python"] },
+    "codespaces": { "openFiles": ["CONTRIBUTING.md", "reference/dimensions.toml"] }
+  }
+}

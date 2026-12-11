@@ -20,7 +20,18 @@
 
 ## Becoming a maintainer
 
-Contributors with several merged pull requests in a subsystem can be invited — or can ask — to become its maintainer. Core maintainers decide.
+Open Megarocket wants as many people as possible to have a real say, so the path is short and written down:
+
+| Step | When | You get |
+|---|---|---|
+| Contributor | Your first merged pull request | Your name in the contributors list |
+| Triager | 3 merged pull requests, or steady help in issues and Discussions | GitHub **Triage** role: label, assign and close issues |
+| Subsystem maintainer | 5 merged pull requests in one area (booster, ship, ground, site, website…) | GitHub **Write** role and a line in `.github/CODEOWNERS`: review and merge that area |
+| Core maintainer | Sustained work across areas, agreed by the core maintainers | Releases, conventions, moderation |
+
+Ask in Discussions or on any pull request when you meet a step; you don't have to wait to be invited. Core maintainers answer within a week. Maintainers who are inactive for six months move back to contributor, and can come back the same way.
+
+Everyone still goes through pull requests: `main` is protected, needs the checks to pass, and can't be force-pushed or deleted.
 
 ## Releases
 

@@ -58,12 +58,22 @@ Because every size flows from one file, a corrected measurement updates the stac
 
 ## Get involved
 
-- 📏 **Measure a dimension:** pick an issue labelled [`dimension`](../../labels/dimension). Many are also [`good first issue`](../../labels/good%20first%20issue).
-- 🧩 **Model a part:** pick an issue labelled [`good first part`](../../labels/good%20first%20part).
-- 🖨️ **Print a model:** share your build with a *Print report* issue.
-- 💬 **Discuss:** ideas and questions go in [Discussions](../../discussions).
+**Anyone can contribute, and no permission is needed.** Pick an issue, comment `/claim`, and send a pull request. Most tasks need no CAD.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first pull request.
+- 📏 **Measure a dimension** from public photos: [good first issues](https://github.com/Williiib/open-megarocket/labels/good%20first%20issue)
+- 🧩 **Model a part** of the rocket or tower: [help wanted](https://github.com/Williiib/open-megarocket/labels/help%20wanted)
+- 🏭 **Model the factory:** Starfactory, Mega Bays, Gigabay, Massey's ([Milestone 4](https://github.com/Williiib/open-megarocket/milestone/5))
+- ✏️ **Fix something small** with the pencil button on any file, right in your browser
+- 🖨️ **Print a model** and share it with a *Print report* issue
+- 💬 **Talk** in [Discussions](https://github.com/Williiib/open-megarocket/discussions)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Williiib/open-megarocket)
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the whole guide, and [GOVERNANCE.md](GOVERNANCE.md) for how regular contributors become maintainers.
+
+### Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=Williiib/open-megarocket)](https://github.com/Williiib/open-megarocket/graphs/contributors)
 
 ## Ground rules (short version)
 

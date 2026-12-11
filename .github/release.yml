@@ -1,0 +1,27 @@
+# How GitHub groups "What's Changed" in release notes (gh release create --generate-notes).
+# A merged pull request goes under the first category whose label it has; the community bot
+# adds these labels from the paths a pull request changes.
+changelog:
+  exclude:
+    labels: ["tracking"]
+  categories:
+    - title: Reference dimensions
+      labels: ["dimension"]
+    - title: Super Heavy booster
+      labels: ["subsystem: booster"]
+    - title: Ship
+      labels: ["subsystem: ship"]
+    - title: Engines
+      labels: ["subsystem: engines"]
+    - title: Full stack
+      labels: ["subsystem: stack"]
+    - title: Launch tower and pad
+      labels: ["subsystem: ground"]
+    - title: Factories and sites
+      labels: ["subsystem: site"]
+    - title: Website
+      labels: ["website"]
+    - title: Docs, CI and tooling
+      labels: ["documentation", "area: tooling"]
+    - title: Other changes
+      labels: ["*"]

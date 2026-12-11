@@ -3,12 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Megarocket — an open-source 3D replica of Starship and its factory</title>
-  <meta name="description" content="A community, open-source project to build a complete 3D model of Starship, its launch tower and the factory that builds it, from public data and public photos.">
-  <meta property="og:title" content="Open Megarocket">
-  <meta property="og:description" content="An open-source 3D replica of Starship, its launch tower and its factory. Built by the community from public data.">
-  <meta property="og:image" content="img/pad2-tower.png">
+  <title>Open Megarocket (Open Mega Rocket): open-source 3D replica of Starship</title>
+  <meta name="description" content="Open Megarocket (Open Mega Rocket) is a community, open-source project building a complete 3D model of Starship, its launch tower and the factory that builds it, from public data and photos.">
+  <link rel="canonical" href="https://williiib.github.io/open-megarocket/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fafaf9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Open Megarocket">
+  <meta property="og:url" content="https://williiib.github.io/open-megarocket/">
+  <meta property="og:title" content="Open Megarocket: an open-source 3D replica of Starship">
+  <meta property="og:description" content="The rocket, the launch tower and the factory, modelled in 3D by the community from public data.">
+  <meta property="og:image" content="https://williiib.github.io/open-megarocket/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open Megarocket: 3D model of the Starship stack next to its launch tower">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open Megarocket: an open-source 3D replica of Starship">
+  <meta name="twitter:description" content="The rocket, the launch tower and the factory, modelled in 3D by the community from public data.">
+  <meta name="twitter:image" content="https://williiib.github.io/open-megarocket/img/og.png">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://williiib.github.io/open-megarocket/#website",
+      "url": "https://williiib.github.io/open-megarocket/",
+      "name": "Open Megarocket",
+      "alternateName": [
+        "Open Mega Rocket",
+        "OpenMegarocket",
+        "Open Megarocket project"
+      ],
+      "description": "An open-source project to build a complete 3D model of Starship, its launch tower and its factory, from public data.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://williiib.github.io/open-megarocket/#project",
+      "name": "Open Megarocket",
+      "alternateName": "Open Mega Rocket",
+      "url": "https://williiib.github.io/open-megarocket/",
+      "codeRepository": "https://github.com/Williiib/open-megarocket",
+      "description": "Community-built, open-source parametric CAD replica of Starship, Super Heavy, the launch tower and the Starbase production site.",
+      "keywords": "Open Mega Rocket, Open Megarocket, Starship 3D model, Starship replica, Super Heavy CAD, launch tower model, Starbase, open-source CAD",
+      "license": "https://cern-ohl.web.cern.ch/",
+      "image": "https://williiib.github.io/open-megarocket/img/og.png",
+      "programmingLanguage": "Python",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='3' width='6' height='26' rx='3' fill='%230b0b0c'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     { "imports": {
@@ -36,7 +85,7 @@
     <section class="hero wrap">
       <p class="eyebrow">Open-source · Community-built · Public data only</p>
       <h1>A replica of Starship,<br>and the factory that builds it.</h1>
-      <p class="lede">Open Megarocket is an open-source project to make a complete 3D model of everything: the rocket, the launch tower and the production site. Anyone can use it, improve it and print it.</p>
+      <p class="lede"><strong>Open Megarocket</strong> is an open-source project to make a complete 3D model of everything: the rocket, the launch tower and the production site. Anyone can use it, improve it and print it.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#model">Explore the model</a>
         <a class="btn" href="https://github.com/Williiib/open-megarocket">Contribute on GitHub</a>
@@ -46,7 +95,7 @@
     <section id="model" class="wrap">
       <figure class="viewer">
         <div class="viewer-stage" id="viewer" role="img" aria-label="Interactive 3D model of the Starship V3 stack on the launch mount next to the tower">
-          <img class="viewer-fallback" src="img/pad2-tower.png" alt="Render of the Starship V3 stack next to the launch tower">
+          <img class="viewer-fallback" src="img/pad2-tower.png" alt="Open Megarocket render of the Starship V3 stack next to the launch tower" width="700" height="900" loading="lazy">
           <div class="viewer-status" id="viewer-status">Loading 3D model…</div>
         </div>
         <div class="viewer-bar">
@@ -125,13 +174,13 @@
     <section class="wrap section note">
       <h2>Built from public information</h2>
       <p>Every dimension comes from public sources (published figures, public filings and articles) or is measured from publicly available photos. Each value records where it came from and whether it is confirmed or still an estimate. Photos are linked, never copied. Leaked or proprietary material is never accepted.</p>
-      <p class="fine">Open Megarocket is an independent fan project. It is not affiliated with, endorsed by, or connected to SpaceX. “Starship”, “Super Heavy” and “Raptor” are trademarks of Space Exploration Technologies Corp. and are used only to describe what this replica represents.</p>
+      <p class="fine">Open Megarocket (also written Open Mega Rocket) is an independent fan project. It is not affiliated with, endorsed by, or connected to SpaceX. “Starship”, “Super Heavy” and “Raptor” are trademarks of Space Exploration Technologies Corp. and are used only to describe what this replica represents.</p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Open Megarocket</span>
+      <span>Open Megarocket · Open Mega Rocket</span>
       <span class="footer-links">
         <a href="https://github.com/Williiib/open-megarocket">GitHub</a>
         <a href="https://github.com/Williiib/open-megarocket/blob/main/docs/ROADMAP.md">Roadmap</a>

@@ -1,5 +1,7 @@
 # Open Megarocket
 
+*Open Megarocket, also written Open Mega Rocket.*
+
 **A community-built, open-source CAD replica of SpaceX's Starship and Super Heavy, with its launch tower. Made for scale models, display pieces and hobby builds.**
 
 **Website and live 3D viewer:** https://williiib.github.io/open-megarocket/

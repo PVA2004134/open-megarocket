@@ -1,0 +1,113 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Heat shield",
+    "body_name": "Heat shield",
+    "radius": "vehicle_diameter / 2 + heat_shield_thickness",
+    "height": "ship_length - ship_nosecone_length - 300 mm",
+    "base": [
+     0,
+     0,
+     "booster_length + 300 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Heat shield bore",
+    "radius": "vehicle_diameter / 2",
+    "height": "ship_length",
+    "base": [
+     0,
+     0,
+     "booster_length"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Heat shield"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Heat shield leeward cut",
+    "length": "vehicle_diameter",
+    "width": "2 * vehicle_diameter",
+    "height": "ship_length + 2 mm",
+    "corner": [
+     0,
+     "-vehicle_diameter",
+     "booster_length - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Heat shield"
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Booster hull",
+     "Ship hull",
+     "Nosecone",
+     "Aft flap +Y",
+     "Aft flap -Y",
+     "Forward flap +Y",
+     "Forward flap -Y"
+    ],
+    "color": "#c9ced3",
+    "pbr": {
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Hot-stage ring"
+    ],
+    "color": "#9ea4aa"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Grid fin",
+     "Grid fin (2)",
+     "Grid fin (3)"
+    ],
+    "color": "#5f646a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Booster engines",
+     "Ship engines"
+    ],
+    "color": "#3d4045"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Heat shield"
+    ],
+    "color": "#1b1c1f"
+   }
+  }
+ ]
+}

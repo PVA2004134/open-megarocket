@@ -1,0 +1,415 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ship hull",
+    "body_name": "Ship hull",
+    "radius": "vehicle_diameter / 2",
+    "height": "ship_length - ship_nosecone_length",
+    "base": [
+     0,
+     0,
+     "booster_length"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ship engine bay",
+    "radius": "vehicle_diameter / 2 - 150 mm",
+    "height": "engine_bay_depth + 1 mm",
+    "base": [
+     0,
+     0,
+     "booster_length - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ship hull"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ship thrust plate",
+    "body_name": "Ship engines",
+    "radius": "vehicle_diameter / 2 - 150 mm",
+    "height": "100 mm",
+    "base": [
+     0,
+     0,
+     "booster_length + engine_bay_depth - 100 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship SL bell 1",
+    "radius": 650,
+    "top_radius": 280,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1100.0,
+     0.0,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship SL bell 2",
+    "radius": 650,
+    "top_radius": 280,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -550.0,
+     952.628,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship SL bell 3",
+    "radius": 650,
+    "top_radius": 280,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -550.0,
+     -952.628,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship RVac bell 1",
+    "radius": 1150,
+    "top_radius": 380,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1475.0,
+     2554.775,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship RVac bell 2",
+    "radius": 1150,
+    "top_radius": 380,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -2950.0,
+     0.0,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Ship RVac bell 3",
+    "radius": 1150,
+    "top_radius": 380,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1475.0,
+     -2554.775,
+     "booster_length"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ship engines"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Nose profile",
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "booster_length + ship_length - ship_nosecone_length"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      18000
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      4500.0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     "l2.end",
+     [
+      4490.842,
+      905.805
+     ],
+     [
+      4472.233,
+      1577.099
+     ],
+     [
+      4446.863,
+      2181.383
+     ],
+     [
+      4415.773,
+      2745.889
+     ],
+     [
+      4379.584,
+      3282.547
+     ],
+     [
+      4338.723,
+      3798.008
+     ],
+     [
+      4293.506,
+      4296.486
+     ],
+     [
+      4244.181,
+      4780.87
+     ],
+     [
+      4190.945,
+      5253.261
+     ],
+     [
+      4133.963,
+      5715.246
+     ],
+     [
+      4073.373,
+      6168.067
+     ],
+     [
+      4009.293,
+      6612.717
+     ],
+     [
+      3941.824,
+      7050.008
+     ],
+     [
+      3871.057,
+      7480.616
+     ],
+     [
+      3797.067,
+      7905.11
+     ],
+     [
+      3719.924,
+      8323.978
+     ],
+     [
+      3639.688,
+      8737.638
+     ],
+     [
+      3556.414,
+      9146.458
+     ],
+     [
+      3470.15,
+      9550.757
+     ],
+     [
+      3380.939,
+      9950.821
+     ],
+     [
+      3288.819,
+      10346.903
+     ],
+     [
+      3193.825,
+      10739.228
+     ],
+     [
+      3095.987,
+      11128.002
+     ],
+     [
+      2995.333,
+      11513.409
+     ],
+     [
+      2891.886,
+      11895.616
+     ],
+     [
+      2785.669,
+      12274.777
+     ],
+     [
+      2676.7,
+      12651.032
+     ],
+     [
+      2564.996,
+      13024.509
+     ],
+     [
+      2450.57,
+      13395.327
+     ],
+     [
+      2333.435,
+      13763.597
+     ],
+     [
+      2213.601,
+      14129.418
+     ],
+     [
+      2091.076,
+      14492.887
+     ],
+     [
+      1965.866,
+      14854.091
+     ],
+     [
+      1837.976,
+      15213.112
+     ],
+     [
+      1707.41,
+      15570.027
+     ],
+     [
+      1574.168,
+      15924.908
+     ],
+     [
+      1438.25,
+      16277.823
+     ],
+     [
+      1299.655,
+      16628.834
+     ],
+     [
+      1158.379,
+      16978.003
+     ],
+     [
+      1014.419,
+      17325.386
+     ],
+     [
+      941.334,
+      17469.114
+     ],
+     [
+      848.021,
+      17600.614
+     ],
+     [
+      736.487,
+      17717.06
+     ],
+     [
+      609.129,
+      17815.949
+     ],
+     [
+      468.681,
+      17895.157
+     ],
+     [
+      318.164,
+      17952.982
+     ],
+     [
+      160.809,
+      17988.182
+     ],
+     "l1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "Nosecone",
+    "body_name": "Nosecone",
+    "sketch": "Nose profile",
+    "axis": {
+     "type": "sketch_axis",
+     "axis": "y"
+    },
+    "operation": "new"
+   }
+  }
+ ]
+}

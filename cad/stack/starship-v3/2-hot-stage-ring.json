@@ -1,0 +1,65 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hot-stage ring",
+    "body_name": "Hot-stage ring",
+    "radius": "vehicle_diameter / 2",
+    "height": "hot_stage_height",
+    "base": [
+     0,
+     0,
+     "booster_length - hot_stage_height"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hot-stage ring bore",
+    "radius": "vehicle_diameter / 2 - 200 mm",
+    "height": "hot_stage_height + 2 mm",
+    "base": [
+     0,
+     0,
+     "booster_length - hot_stage_height - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hot-stage ring"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hot-stage vent",
+    "length": 700,
+    "width": 900,
+    "height": "hot_stage_height - 600 mm",
+    "center": [
+     "vehicle_diameter / 2 - 100 mm",
+     0,
+     "booster_length - hot_stage_height / 2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hot-stage ring"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "name": "Hot-stage vents",
+    "features": [
+     "Hot-stage vent"
+    ],
+    "axis": "Z",
+    "count": 20
+   }
+  }
+ ]
+}

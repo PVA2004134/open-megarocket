@@ -12,70 +12,104 @@
 #   formula  for "derived" values: an expression of other entries, checked by CI
 #   note     anything a reviewer should know (method, disagreeing sources…)
 #
-# Baseline vehicle version: V2. Version differences live in variants/.
+# Baseline vehicle version: V3 (Block 3), first flown 2026. Version differences live in variants/.
 # All starting values below are widely reported public figures that still need
 # a source check — verifying them is a great first contribution.
 
 [vehicle.diameter]
 value = 9000
 unit = "mm"
-source = "To verify: SpaceX Starship vehicle page (spacex.com/vehicles/starship)"
-status = "unverified"
+source = "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy (infobox, Block 2 and Block 3); https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft) (infobox)"
+status = "sourced"
 note = "Hull outer diameter, booster and ship."
-
 [booster.length]
-value = 71000
+value = 72300
 unit = "mm"
-source = "To verify: SpaceX Starship vehicle page; community tracking of V2 boosters"
-status = "unverified"
-note = "Engine gimbal plane to top of the hot-stage ring."
-
+source = "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy: 'Block 3 Super Heavy is 72.3 meters tall'"
+status = "sourced"
+note = "Base of the aft skirt to top of the (now integrated) hot-stage ring. Block 2 was 71 m incl. vented interstage."
 [ship.length]
 value = 52100
 unit = "mm"
-source = "To verify: SpaceX Starship vehicle page; community tracking of V2 ships"
-status = "unverified"
-note = "Engine gimbal plane to nose tip."
-
+source = "https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft): Block 2 ship 52.1 m. No Block 3 figure published; 124.4 m stack (below) minus 72.3 m booster gives the same 52.1 m."
+status = "sourced"
+note = "Base of the aft skirt to nose tip."
 [stack.height]
-value = 123100
+value = 124400
 unit = "mm"
 formula = "booster.length + ship.length"
-source = "Derived from booster.length and ship.length"
+source = "Derived. Cross-check: https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors and press reports give V3 at ~408 ft (124.4 m), ~1.5 m taller than V2."
 status = "derived"
 note = "Ignores the small gap/overlap at the booster-ship interface; refine when the interface is modelled."
-
 [booster.engine_count]
 value = 33
 unit = "count"
-source = "To verify: SpaceX Starship vehicle page"
-status = "unverified"
-note = "Number of engine bells visible on the booster base (outer shape only)."
-
+source = "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy (infobox: 33 Raptor 3 on Block 3); https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors"
+status = "sourced"
+note = "3 centre + 10 middle ring + 20 outer ring (WSH: 'thirteen engines in the middle and center rings')."
 [ship.engine_count]
 value = 6
 unit = "count"
-source = "To verify: SpaceX Starship vehicle page"
-status = "unverified"
-note = "Number of engine bells visible on the ship base (outer shape only)."
-
+source = "https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft): 'Blocks 1 through 3 have three sea-level engines, as well as three ... RVacs'"
+status = "sourced"
+note = "3 sea-level + 3 vacuum (RVac) bells. Outer shape only."
 [booster.grid_fin_count]
-value = 4
+value = 3
 unit = "count"
-source = "To verify: launch photos of V2 boosters"
-status = "unverified"
-note = "Later versions are reported to use 3 — see variants/."
-
+source = "https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors: V3 has three grid fins instead of four, each ~50% larger, lower on the booster. https://en.wikipedia.org/wiki/SpaceX_Super_Heavy: 90/90/180 deg arrangement."
+status = "sourced"
+note = "V2 had 4 — see variants/."
 [ship.flap_count]
 value = 4
 unit = "count"
-source = "To verify: launch photos of V2 ships"
-status = "unverified"
+source = "https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft): two forward and two aft flaps; Block 2+ forward flaps ~140 deg apart (leeward), aft flaps 180 deg"
+status = "sourced"
 note = "Two forward, two aft."
-
 [ship.nosecone_length]
-value = 0
+value = 18000
 unit = "mm"
-source = "Unknown — needs measuring from public photos"
+source = "Estimate from side-view photos and the published stack diagram; needs measuring"
 status = "unverified"
-note = "Placeholder (0 = not yet measured). The envelope model uses a provisional value until this is set."
+note = "PROVISIONAL. Nose base (top of the barrel) to tip."
+
+[ship.nose_tip_radius]
+value = 1100
+unit = "mm"
+source = "Estimate from side-view photos; needs measuring"
+status = "unverified"
+note = "PROVISIONAL. Radius of the spherical tip of the blunted ogive nose."
+
+[booster.hot_stage_height]
+value = 2000
+unit = "mm"
+source = "Estimate: Block 2 booster was 71 m with and 69 m without the vented interstage (WSH infobox)"
+status = "unverified"
+note = "PROVISIONAL. On V3 the ring is integrated into the booster top."
+
+[booster.grid_fin_span]
+value = 3600
+unit = "mm"
+source = "Estimate: V3 fins ~50% larger than V2 (space.com); needs measuring from photos"
+status = "unverified"
+note = "PROVISIONAL. How far a fin reaches out from the hull."
+
+[booster.grid_fin_width]
+value = 4800
+unit = "mm"
+source = "Estimate from photos; needs measuring"
+status = "unverified"
+note = "PROVISIONAL. Fin size along the hull circumference."
+
+[booster.grid_fin_thickness]
+value = 900
+unit = "mm"
+source = "Estimate from photos; needs measuring"
+status = "unverified"
+note = "PROVISIONAL. Lattice depth."
+
+[booster.grid_fin_drop]
+value = 9000
+unit = "mm"
+source = "Estimate: V3 fins sit lower than V2 (space.com); needs measuring"
+status = "unverified"
+note = "PROVISIONAL. From the booster top down to the fin centre plane."

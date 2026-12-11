@@ -1,0 +1,749 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vehicle_diameter",
+    "expression": "9000 mm",
+    "comment": "reference: vehicle.diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "booster_length",
+    "expression": "72300 mm",
+    "comment": "reference: booster.length (V3)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ship_length",
+    "expression": "52100 mm",
+    "comment": "reference: ship.length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ship_nosecone_length",
+    "expression": "18000 mm",
+    "comment": "reference: ship.nosecone_length (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hot_stage_height",
+    "expression": "2000 mm",
+    "comment": "reference: booster.hot_stage_height (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "engine_bay_depth",
+    "expression": "1800 mm",
+    "comment": "PROVISIONAL: how far the engine bells sit recessed in the aft skirts"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_fin_span",
+    "expression": "3600 mm",
+    "comment": "reference: booster.grid_fin_span (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_fin_width",
+    "expression": "4800 mm",
+    "comment": "reference: booster.grid_fin_width (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_fin_thickness",
+    "expression": "900 mm",
+    "comment": "reference: booster.grid_fin_thickness (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_fin_drop",
+    "expression": "9000 mm",
+    "comment": "reference: booster.grid_fin_drop (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "aft_flap_thickness",
+    "expression": "500 mm",
+    "comment": "PROVISIONAL"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fwd_flap_thickness",
+    "expression": "400 mm",
+    "comment": "PROVISIONAL"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "heat_shield_thickness",
+    "expression": "60 mm",
+    "comment": "Exaggerated tile layer so it shows at display scale"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster hull",
+    "body_name": "Booster hull",
+    "radius": "vehicle_diameter / 2",
+    "height": "booster_length - hot_stage_height",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster engine bay",
+    "radius": "vehicle_diameter / 2 - 150 mm",
+    "height": "engine_bay_depth + 1 mm",
+    "base": [
+     0,
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Booster hull"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster thrust plate",
+    "body_name": "Booster engines",
+    "radius": "vehicle_diameter / 2 - 150 mm",
+    "height": "100 mm",
+    "base": [
+     0,
+     0,
+     "engine_bay_depth - 100 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 1",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     0.0,
+     700.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 2",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -606.218,
+     -350.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 3",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     606.218,
+     -350.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 4",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     2282.536,
+     741.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 5",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1410.685,
+     1941.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 6",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     0.0,
+     2400.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 7",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -1410.685,
+     1941.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 8",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -2282.536,
+     741.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 9",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -2282.536,
+     -741.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 10",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -1410.685,
+     -1941.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 11",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -0.0,
+     -2400.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 12",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1410.685,
+     -1941.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 13",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     2282.536,
+     -741.641,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 14",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     3674.201,
+     581.936,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 15",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     3314.544,
+     1688.845,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 16",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     2630.437,
+     2630.437,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 17",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1688.845,
+     3314.544,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 18",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     581.936,
+     3674.201,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 19",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -581.936,
+     3674.201,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 20",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -1688.845,
+     3314.544,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 21",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -2630.437,
+     2630.437,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 22",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -3314.544,
+     1688.845,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 23",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -3674.201,
+     581.936,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 24",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -3674.201,
+     -581.936,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 25",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -3314.544,
+     -1688.845,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 26",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -2630.437,
+     -2630.437,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 27",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -1688.845,
+     -3314.544,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 28",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     -581.936,
+     -3674.201,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 29",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     581.936,
+     -3674.201,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 30",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     1688.845,
+     -3314.544,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 31",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     2630.437,
+     -2630.437,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 32",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     3314.544,
+     -1688.845,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Booster bell 33",
+    "radius": 575,
+    "top_radius": 260,
+    "height": "engine_bay_depth - 100 mm",
+    "base": [
+     3674.201,
+     -581.936,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster engines"
+    ]
+   }
+  }
+ ]
+}

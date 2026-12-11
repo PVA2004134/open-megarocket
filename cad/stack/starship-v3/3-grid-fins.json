@@ -1,0 +1,75 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Grid fin",
+    "body_name": "Grid fin",
+    "length": "grid_fin_span",
+    "width": "grid_fin_width",
+    "height": "grid_fin_thickness",
+    "center": [
+     "-(vehicle_diameter / 2 + 150 mm + grid_fin_span / 2)",
+     0,
+     "booster_length - grid_fin_drop"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Grid fin lattice field",
+    "plane": "XY",
+    "offset": "booster_length - grid_fin_drop + grid_fin_thickness / 2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.center",
+   "params": {
+    "center": [
+     -6450.0,
+     0
+    ],
+    "corner": [
+     -4830.0,
+     2220
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.cell_grid",
+   "params": {
+    "name": "Grid fin lattice",
+    "sketch": "Grid fin lattice field",
+    "shape": "square",
+    "size": 330,
+    "web": 70,
+    "angle": "45 deg",
+    "through_all": true,
+    "direction": "negative",
+    "clip": "snap",
+    "targets": [
+     "Grid fin"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "name": "Grid fins",
+    "bodies": [
+     "Grid fin"
+    ],
+    "axis": "Z",
+    "count": 3,
+    "angle": "180 deg",
+    "alignment": "center"
+   }
+  }
+ ]
+}

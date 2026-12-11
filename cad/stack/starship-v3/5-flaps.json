@@ -1,0 +1,162 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Aft flap outline",
+    "plane": {
+     "origin": [
+      -1200,
+      0,
+      "booster_length"
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4000,
+      1300
+     ],
+     [
+      8000,
+      1800
+     ],
+     [
+      8000,
+      11300
+     ],
+     [
+      4000,
+      13300
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Aft flap",
+    "body_name": "Aft flap +Y",
+    "sketch": "Aft flap outline",
+    "distance": "aft_flap_thickness",
+    "direction": "symmetric",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.mirror",
+   "params": {
+    "name": "Aft flap mirror",
+    "features": [
+     "Aft flap"
+    ],
+    "plane": "XZ"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Forward flap outline",
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "booster_length + ship_length - ship_nosecone_length"
+     ],
+     "x_dir": [
+      0.342020143,
+      0.939692621,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4174.4,
+      1500.0
+     ],
+     [
+      7074.4,
+      2100.0
+     ],
+     [
+      5281.0,
+      8700.0
+     ],
+     [
+      3181.0,
+      9500.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Forward flap",
+    "body_name": "Forward flap +Y",
+    "sketch": "Forward flap outline",
+    "distance": "fwd_flap_thickness",
+    "direction": "symmetric",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.mirror",
+   "params": {
+    "name": "Forward flap mirror",
+    "features": [
+     "Forward flap"
+    ],
+    "plane": "XZ"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body1",
+    "name": "Aft flap -Y"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body2",
+    "name": "Forward flap -Y"
+   }
+  }
+ ]
+}

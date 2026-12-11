@@ -2,6 +2,8 @@
 
 **A community-built, open-source CAD replica of SpaceX's Starship and Super Heavy, with its launch tower. Made for scale models, display pieces and hobby builds.**
 
+**Website and live 3D viewer:** https://williiib.github.io/open-megarocket/
+
 > Open Megarocket is an independent fan project. It is **not affiliated with, endorsed by, or connected to SpaceX**. "Starship", "Super Heavy", "Raptor" and "Mechazilla" are trademarks or names of Space Exploration Technologies Corp. They are used here only to describe what this replica represents. No SpaceX logos, markings or proprietary data are used.
 
 <img src="cad/ground/tower/pad2-tower.png" alt="V3 stack on the launch mount next to the tower" width="300" align="right">

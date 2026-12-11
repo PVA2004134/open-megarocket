@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Megarocket — an open-source 3D replica of Starship and its factory</title>
+  <meta name="description" content="A community, open-source project to build a complete 3D model of Starship, its launch tower and the factory that builds it, from public data and public photos.">
+  <meta property="og:title" content="Open Megarocket">
+  <meta property="og:description" content="An open-source 3D replica of Starship, its launch tower and its factory. Built by the community from public data.">
+  <meta property="og:image" content="img/pad2-tower.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='3' width='6' height='26' rx='3' fill='%230b0b0c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="mark" href="#top" aria-label="Open Megarocket home"><span class="mark-glyph"></span>Open Megarocket</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#model">Model</a>
+        <a href="#scope">Scope</a>
+        <a href="#how">How it works</a>
+        <a href="#contribute">Contribute</a>
+        <a class="nav-cta" href="https://github.com/Williiib/open-megarocket">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Open-source · Community-built · Public data only</p>
+      <h1>A replica of Starship,<br>and the factory that builds it.</h1>
+      <p class="lede">Open Megarocket is an open-source project to make a complete 3D model of everything: the rocket, the launch tower and the production site. Anyone can use it, improve it and print it.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#model">Explore the model</a>
+        <a class="btn" href="https://github.com/Williiib/open-megarocket">Contribute on GitHub</a>
+      </div>
+    </section>
+
+    <section id="model" class="wrap">
+      <figure class="viewer">
+        <div class="viewer-stage" id="viewer" role="img" aria-label="Interactive 3D model of the Starship V3 stack on the launch mount next to the tower">
+          <img class="viewer-fallback" src="img/pad2-tower.png" alt="Render of the Starship V3 stack next to the launch tower">
+          <div class="viewer-status" id="viewer-status">Loading 3D model…</div>
+        </div>
+        <div class="viewer-bar">
+          <div class="seg" role="group" aria-label="What to show">
+            <button type="button" class="seg-btn is-on" data-show="all" aria-pressed="true">Full scene</button>
+            <button type="button" class="seg-btn" data-show="rocket" aria-pressed="false">Rocket only</button>
+          </div>
+          <button type="button" class="link-btn" id="reset-view">Reset view</button>
+          <figcaption>Starship V3 on a Pad 2–style launch mount · drag to orbit, scroll to zoom</figcaption>
+        </div>
+      </figure>
+
+      <dl class="stats">
+        <div><dt>Stack height</dt><dd>124.4 m</dd></div>
+        <div><dt>Tower height</dt><dd>146 m</dd></div>
+        <div><dt>Engine bells</dt><dd>33 + 6</dd></div>
+        <div><dt>Dimensions left to measure</dt><dd>13</dd></div>
+      </dl>
+    </section>
+
+    <section id="scope" class="wrap section">
+      <h2>What we're modelling</h2>
+      <p class="section-lede">Everything you'd see on a visit to Starbase: outer shapes at 1:1 scale, in millimetres, in one shared coordinate frame.</p>
+      <div class="cards three">
+        <article class="card">
+          <span class="pill pill-live">Prototype v0.1</span>
+          <h3>The rocket</h3>
+          <p>Super Heavy and Starship V3: the hull, 33 + 6 engine bells, the vented hot-stage ring, grid fins, flaps, the nosecone and the heat shield.</p>
+        </article>
+        <article class="card">
+          <span class="pill pill-live">Prototype v0.1</span>
+          <h3>The launch site</h3>
+          <p>The 146 m catch tower with its chopsticks and ship arm, the launch mount, the pad and the flame trench.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Planned</span>
+          <h3>The factory</h3>
+          <p>The Starfactory, Mega Bays, Gigabay, Massey's test site, tank farms and transport stands: the whole production line, from steel coil to rollout.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <h2>How it works</h2>
+      <p class="section-lede">Every size lives in one file, with its source. Scripts turn those numbers into the models, so one better measurement updates everything at once.</p>
+      <ol class="steps">
+        <li><span class="step-n">01</span><h3>Measure</h3><p>Find a number in a public source, or measure it from a public photo against a known size, such as the 9 m hull.</p></li>
+        <li><span class="step-n">02</span><h3>Model</h3><p>Generator scripts build the parametric CAD models from the reference numbers. Checks run on every change.</p></li>
+        <li><span class="step-n">03</span><h3>Release</h3><p>Snapshots ship as STEP files that open in any CAD program, ready for renders, games and scale-model kits.</p></li>
+      </ol>
+    </section>
+
+    <section id="contribute" class="wrap section">
+      <h2>Contribute</h2>
+      <p class="section-lede">No rocket science required. Most of the work right now is careful measuring.</p>
+      <div class="cards two">
+        <a class="card card-link" href="https://github.com/Williiib/open-megarocket/blob/main/docs/guides/measuring-from-photos.md">
+          <h3>Measure a dimension <span aria-hidden="true">→</span></h3>
+          <p>No CAD needed. Pick an open measurement task and follow the photo guide.</p>
+        </a>
+        <a class="card card-link" href="https://github.com/Williiib/open-megarocket/labels/good%20first%20part">
+          <h3>Model a part <span aria-hidden="true">→</span></h3>
+          <p>Grid fins, chines, flap hinges, factory buildings. Small, well-defined tasks.</p>
+        </a>
+        <a class="card card-link" href="https://github.com/Williiib/open-megarocket/releases/latest">
+          <h3>Download the model <span aria-hidden="true">→</span></h3>
+          <p>STEP files for any CAD program. Print it, render it, remix it.</p>
+        </a>
+        <a class="card card-link" href="https://github.com/Williiib/open-megarocket/discussions">
+          <h3>Join the discussion <span aria-hidden="true">→</span></h3>
+          <p>Ideas, questions and your builds, in GitHub Discussions.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap section note">
+      <h2>Built from public information</h2>
+      <p>Every dimension comes from public sources (published figures, public filings and articles) or is measured from publicly available photos. Each value records where it came from and whether it is confirmed or still an estimate. Photos are linked, never copied. Leaked or proprietary material is never accepted.</p>
+      <p class="fine">Open Megarocket is an independent fan project. It is not affiliated with, endorsed by, or connected to SpaceX. “Starship”, “Super Heavy” and “Raptor” are trademarks of Space Exploration Technologies Corp. and are used only to describe what this replica represents.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Open Megarocket</span>
+      <span class="footer-links">
+        <a href="https://github.com/Williiib/open-megarocket">GitHub</a>
+        <a href="https://github.com/Williiib/open-megarocket/blob/main/docs/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Williiib/open-megarocket#licences">Licences: CERN-OHL-S · CC BY-SA · MIT</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

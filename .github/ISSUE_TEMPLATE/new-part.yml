@@ -1,0 +1,46 @@
+name: New part
+description: Propose or claim a part to model
+title: "[Part] "
+labels: ["new part", "needs triage"]
+body:
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Subsystem
+      options: [Booster, Ship, Engines (outer shape), Ground systems, Stack / interfaces]
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: Part name
+      placeholder: e.g. Booster grid fin
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Vehicle version
+      options: [V1, V2, V3, All versions]
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources you will use
+      description: Links, videos with timestamps, documents with pages. See SOURCING.md.
+    validations:
+      required: true
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Claim
+      options:
+        - label: I want to model this part myself
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: Only public sources, outer shape only, no SpaceX logos (SOURCING.md, SAFETY.md)
+          required: true

@@ -1,0 +1,38 @@
+name: Dimension correction
+description: Add, verify or correct a value in reference/dimensions.toml
+title: "[Dimension] "
+labels: ["dimension", "needs triage"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Entry
+      description: Dotted name in reference/dimensions.toml, or a new one
+      placeholder: e.g. booster.length
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current value
+  - type: input
+    id: proposed
+    attributes:
+      label: Proposed value (with unit)
+      placeholder: e.g. 71000 mm
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link plus timestamp or page. For photo measurements, explain the method and the known reference dimension.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This source is public (not leaked or confidential)
+          required: true

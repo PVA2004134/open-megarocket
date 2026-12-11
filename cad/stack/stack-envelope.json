@@ -1,0 +1,96 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vehicle_diameter",
+    "expression": "9000 mm",
+    "comment": "reference/dimensions.toml: vehicle.diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "booster_length",
+    "expression": "71000 mm",
+    "comment": "reference/dimensions.toml: booster.length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ship_length",
+    "expression": "52100 mm",
+    "comment": "reference/dimensions.toml: ship.length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ship_nosecone_length",
+    "expression": "18000 mm",
+    "comment": "PROVISIONAL until reference ship.nosecone_length is measured"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nose_tip_radius",
+    "expression": "450 mm",
+    "comment": "PROVISIONAL blunt-tip radius of the envelope cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster envelope",
+    "body_name": "Booster envelope",
+    "radius": "vehicle_diameter / 2",
+    "height": "booster_length",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ship hull envelope",
+    "body_name": "Ship hull envelope",
+    "radius": "vehicle_diameter / 2",
+    "height": "ship_length - ship_nosecone_length",
+    "base": [
+     0,
+     0,
+     "booster_length"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "Nosecone envelope",
+    "body_name": "Nosecone envelope",
+    "radius": "vehicle_diameter / 2",
+    "top_radius": "nose_tip_radius",
+    "height": "ship_nosecone_length",
+    "base": [
+     0,
+     0,
+     "booster_length + ship_length - ship_nosecone_length"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "measure",
+   "params": {
+    "summary": true
+   }
+  }
+ ]
+}

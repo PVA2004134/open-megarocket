@@ -1,0 +1,28 @@
+name: Print report
+description: Share a build of one of the kits
+title: "[Print] "
+labels: ["print report"]
+body:
+  - type: input
+    id: kit
+    attributes:
+      label: Kit and release
+      placeholder: e.g. 1:200 display stack, v2-display-1.0
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer, material, layer height
+  - type: textarea
+    id: result
+    attributes:
+      label: How did it go?
+      description: Fit problems, parts that failed, tips for others
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag images here

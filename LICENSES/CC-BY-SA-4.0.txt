@@ -1,0 +1,7 @@
+PLACEHOLDER — replace with the official licence text before the first public release.
+
+Creative Commons Attribution-ShareAlike 4.0 International (SPDX: CC-BY-SA-4.0)
+Official text: https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt
+SPDX page:     https://spdx.org/licenses/CC-BY-SA-4.0.html
+
+Applies to: documentation (*.md, docs/), renders, and reference/dimensions.toml

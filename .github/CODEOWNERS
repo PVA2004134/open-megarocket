@@ -1,0 +1,11 @@
+# Reviewers per area. Add subsystem maintainers here as the community grows,
+# e.g.  /cad/booster/  @Williiib @some-booster-maintainer
+
+*                   @Williiib
+/reference/         @Williiib
+/cad/booster/       @Williiib
+/cad/ship/          @Williiib
+/cad/engines/       @Williiib
+/cad/ground/        @Williiib
+/cad/stack/         @Williiib
+/.github/           @Williiib

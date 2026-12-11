@@ -1,0 +1,81 @@
+# Open Megarocket — reference dimensions
+#
+# The single source of truth for every shared size. Models must read their sizes
+# from here (as parameters with the same dotted name), never hard-code them.
+#
+# Every entry needs:
+#   value   number
+#   unit    "mm", "deg" or "count"
+#   source  where it came from (link, video + timestamp, document + page)
+#   status  "unverified" | "sourced" | "derived"
+# Optional:
+#   formula  for "derived" values: an expression of other entries, checked by CI
+#   note     anything a reviewer should know (method, disagreeing sources…)
+#
+# Baseline vehicle version: V2. Version differences live in variants/.
+# All starting values below are widely reported public figures that still need
+# a source check — verifying them is a great first contribution.
+
+[vehicle.diameter]
+value = 9000
+unit = "mm"
+source = "To verify: SpaceX Starship vehicle page (spacex.com/vehicles/starship)"
+status = "unverified"
+note = "Hull outer diameter, booster and ship."
+
+[booster.length]
+value = 71000
+unit = "mm"
+source = "To verify: SpaceX Starship vehicle page; community tracking of V2 boosters"
+status = "unverified"
+note = "Engine gimbal plane to top of the hot-stage ring."
+
+[ship.length]
+value = 52100
+unit = "mm"
+source = "To verify: SpaceX Starship vehicle page; community tracking of V2 ships"
+status = "unverified"
+note = "Engine gimbal plane to nose tip."
+
+[stack.height]
+value = 123100
+unit = "mm"
+formula = "booster.length + ship.length"
+source = "Derived from booster.length and ship.length"
+status = "derived"
+note = "Ignores the small gap/overlap at the booster-ship interface; refine when the interface is modelled."
+
+[booster.engine_count]
+value = 33
+unit = "count"
+source = "To verify: SpaceX Starship vehicle page"
+status = "unverified"
+note = "Number of engine bells visible on the booster base (outer shape only)."
+
+[ship.engine_count]
+value = 6
+unit = "count"
+source = "To verify: SpaceX Starship vehicle page"
+status = "unverified"
+note = "Number of engine bells visible on the ship base (outer shape only)."
+
+[booster.grid_fin_count]
+value = 4
+unit = "count"
+source = "To verify: launch photos of V2 boosters"
+status = "unverified"
+note = "Later versions are reported to use 3 — see variants/."
+
+[ship.flap_count]
+value = 4
+unit = "count"
+source = "To verify: launch photos of V2 ships"
+status = "unverified"
+note = "Two forward, two aft."
+
+[ship.nosecone_length]
+value = 0
+unit = "mm"
+source = "Unknown — needs measuring from public photos"
+status = "unverified"
+note = "Placeholder (0 = not yet measured). The envelope model uses a provisional value until this is set."

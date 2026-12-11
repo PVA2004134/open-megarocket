@@ -5,7 +5,8 @@
 //   /claim on an issue    assigns you and adds the "in progress" label
 //   /unclaim              frees it again (the claimant or a maintainer)
 //   a pull request that says "Closes #N" or ends its title with "(#N)" claims issue N
-//   a daily sweep frees claims with no open pull request after CLAIM_DAYS days
+//   a run every 15 minutes handles pull requests from forks (GitHub blocks pull_request_target
+//   on public repositories by default) and frees claims with no pull request after CLAIM_DAYS days
 //   first-time issue and pull request authors get a short welcome
 //   pull requests are labelled from the paths they change (PATH_LABELS)
 //
@@ -121,39 +122,59 @@ async function release(github, context, issue, message) {
   await comment(github, context, issue.number, message);
 }
 
-async function handlePull({ github, context }) {
-  const pr = context.payload.pull_request;
+const WELCOME = '<!-- open-megarocket:welcome -->';
+
+// Handles one pull request. Safe to run again and again on the same pull request (the scheduled
+// run does exactly that): it adds only missing labels, welcomes once, and claims an issue only
+// while nobody holds it, so a repeat run posts nothing new.
+async function handlePull({ github, context, pr = context.payload.pull_request }) {
   const login = pr.user.login;
   const done = { claimed: [], labels: [], welcomed: false };
 
   for (const number of referencedIssues(pr.title, pr.body)) {
     try {
       const { data: issue } = await github.rest.issues.get({ ...repo(context), issue_number: number });
-      if (issue.pull_request) continue;
-      const holders = (issue.assignees || []).map((a) => a.login);
-      if (holders.includes(login)) continue;
+      if (issue.pull_request || issue.state === 'closed') continue;
+      const labels = (issue.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
+      // Already claimed (by this author, by someone else, or by an earlier run that could not
+      // assign an outside author): leave it alone.
+      if (labels.includes(CLAIM_LABEL) || labels.includes('tracking') || (issue.assignees || []).length) continue;
       if ((await claimIssue(github, context, issue, login, pr.number)) === 'claimed') done.claimed.push(number);
     } catch {
       /* no such issue */
     }
   }
 
+  const have = new Set((pr.labels || []).map((l) => (typeof l === 'string' ? l : l.name)));
   const files = await github.paginate(github.rest.pulls.listFiles, { ...repo(context), pull_number: pr.number, per_page: 100 });
-  done.labels = labelsForPaths(files.map((f) => f.filename));
+  done.labels = labelsForPaths(files.map((f) => f.filename)).filter((l) => !have.has(l));
   if (done.labels.length) await github.rest.issues.addLabels({ ...repo(context), issue_number: pr.number, labels: done.labels });
 
   if (['FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER'].includes(pr.author_association)) {
-    await comment(
-      github, context, pr.number,
-      `Welcome, @${login}, and thanks for your first pull request to Open Megarocket! 🚀\n\n` +
-        'A maintainer will review it soon. Meanwhile, the **Checks** below run automatically ' +
-        '(a maintainer may need to approve them once for a first pull request). If one fails, its log says what to fix.\n\n' +
-        'Model changes: please add a render or screenshot and the public source of every new size. ' +
-        `Guide: [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).`,
-    );
-    done.welcomed = true;
+    const comments = await github.paginate(github.rest.issues.listComments, { ...repo(context), issue_number: pr.number, per_page: 100 });
+    if (!comments.some((c) => String(c.body).includes(WELCOME))) {
+      await comment(
+        github, context, pr.number,
+        `${WELCOME}\nWelcome, @${login}, and thanks for your first pull request to Open Megarocket! 🚀\n\n` +
+          'A maintainer will review it soon. Meanwhile, the **Checks** below run automatically ' +
+          '(a maintainer may need to approve them once for a first pull request). If one fails, its log says what to fix.\n\n' +
+          'Model changes: please add a render or screenshot and the public source of every new size. ' +
+          `Guide: [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).`,
+      );
+      done.welcomed = true;
+    }
   }
   return done;
+}
+
+// The scheduled run: every open pull request (forks included, which the pull_request event
+// can't write to), then the stale-claim sweep.
+async function scheduled({ github, context, now = Date.now() }) {
+  const pulls = await github.paginate(github.rest.pulls.list, { ...repo(context), state: 'open', per_page: 100 });
+  const handled = {};
+  for (const pr of pulls) handled[pr.number] = await handlePull({ github, context, pr });
+  const freed = await sweep({ github, context, now });
+  return { handled, freed };
 }
 
 async function handleIssue({ github, context }) {
@@ -191,4 +212,4 @@ async function sweep({ github, context, now = Date.now() }) {
   return freed;
 }
 
-module.exports = { parseCommand, referencedIssues, labelsForPaths, handleComment, handlePull, handleIssue, sweep, CLAIM_LABEL, CLAIM_DAYS, MARK };
+module.exports = { parseCommand, referencedIssues, labelsForPaths, handleComment, handlePull, handleIssue, sweep, scheduled, WELCOME, CLAIM_LABEL, CLAIM_DAYS, MARK };

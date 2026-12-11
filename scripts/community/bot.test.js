@@ -108,12 +108,31 @@ test('comments on pull requests and from bots are ignored', async () => {
 test('a pull request claims its issues, gets labels and welcomes a first-timer', async () => {
   const gh = fakeGithub({
     issues: { 3: { number: 3, state: 'open', labels: [], assignees: [] }, 5: { number: 5, state: 'open', labels: [], assignees: [{ login: 'bob' }] } },
-    files: ['reference/dimensions.toml'],
+    files: ['reference/dimensions.toml', 'docs/x.md'],
   });
-  const pr = { number: 60, title: 'Grid fin size (#3)', body: 'Closes #5', user: { login: 'ada' }, author_association: 'FIRST_TIME_CONTRIBUTOR' };
+  const pr = { number: 60, title: 'Grid fin size (#3)', body: 'Closes #5', user: { login: 'ada' }, author_association: 'FIRST_TIME_CONTRIBUTOR', labels: [{ name: 'documentation' }] };
   const r = await bot.handlePull({ github: gh, context: context({ pull_request: pr }) });
   assert.deepEqual(r, { claimed: [3], labels: ['dimension'], welcomed: true });
   assert.match(names(gh.calls, 'comment').at(-1)[1].body, /Welcome, @ada/);
+  // issue 5 is held by bob: no "already claimed" comment from a pull request
+  assert.equal(names(gh.calls, 'comment').filter(([, a]) => a.issue_number === 5).length, 0);
+});
+
+test('running again on the same pull request posts nothing new', async () => {
+  const gh = fakeGithub({
+    issues: { 3: { number: 3, state: 'open', labels: [{ name: 'in progress' }], assignees: [] } },
+    files: ['reference/dimensions.toml'],
+    comments: { 60: [{ body: `${bot.WELCOME} Welcome`, created_at: '2026-12-11T00:00:00Z' }] },
+  });
+  const pr = { number: 60, title: 'Grid fin size (#3)', body: '', user: { login: 'ada' }, author_association: 'FIRST_TIME_CONTRIBUTOR', labels: [{ name: 'dimension' }] };
+  assert.deepEqual(await bot.handlePull({ github: gh, context: context(), pr }), { claimed: [], labels: [], welcomed: false });
+  assert.equal(gh.calls.length, 0);
+});
+
+test('the scheduled run handles open pull requests and sweeps', async () => {
+  const gh = fakeGithub({ pulls: [{ number: 61, title: 'Docs', body: '', user: { login: 'ada' }, author_association: 'OWNER', labels: [] }], files: ['site/index.html'] });
+  const r = await bot.scheduled({ github: gh, context: context() });
+  assert.deepEqual(r, { handled: { 61: { claimed: [], labels: ['website'], welcomed: false } }, freed: [] });
 });
 
 test('first issue gets a welcome, later ones do not', async () => {

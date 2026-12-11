@@ -30,7 +30,7 @@ So two people don't model the same thing:
 
 1. Find an open issue with no assignee. Tracking issues (label `tracking`) can't be claimed; pick one of the issues in their checklist instead.
 2. Comment **`/claim`** on it. The bot assigns you, adds `in progress`, and tells you when the claim runs out.
-3. Open a pull request within **7 days**, even a draft. A pull request that says `Closes #N` keeps the claim for as long as it is open. No pull request after 7 days, and the bot frees the issue for someone else; comment `/claim` again to keep it.
+3. Open a pull request within **7 days**, even a draft (the bot picks up pull requests from forks within 15 minutes). A pull request that says `Closes #N` keeps the claim for as long as it is open. No pull request after 7 days, and the bot frees the issue for someone else; comment `/claim` again to keep it.
 4. Changed your mind? Comment **`/unclaim`**. No hard feelings.
 
 Opening a pull request that says `Closes #N` or ends its title with `(#N)` also claims issue N.

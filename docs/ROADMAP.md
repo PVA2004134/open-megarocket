@@ -36,8 +36,28 @@ Outer shapes only, good enough to print a recognisable display model.
 
 - [x] Launch tower with catch arms (prototype v0.1)
 - [x] Orbital launch mount (prototype v0.1)
-- [ ] Arms as a moving joint (open / closed), arm tracks, QD and clamps, tank farm
+- [ ] Arms as a moving joint (open / closed), arm tracks, booster QD and hold-down clamps, deluge deck
 - [ ] Diorama kit
+
+## Milestone 4 — Starbase production site
+
+The factories, test site and launch site that build and fly Starship, as outer-shape models for a Starbase diorama. See [site-inventory.md](site-inventory.md) for what is known about each.
+
+- [ ] Starfactory
+- [ ] Mega Bay 1 and Mega Bay 2
+- [ ] Gigabay (Starbase)
+- [ ] Massey's: ship static-fire stand, cryo-proof stands, booster thrust simulator, tank farm
+- [ ] Launch-site tank farms
+- [ ] Pad 1 (OLP-1) tower and mount
+- [ ] SPMTs and booster / ship transport stands
+- [ ] Site layout map and rollout road
+- [ ] Starbase diorama kit
+
+## Milestone 5 — Florida sites
+
+- [ ] Gigabay Florida (Roberts Road)
+- [ ] LC-39A Starship pad
+- [ ] SLC-37 Starship pad
 
 ## Later ideas
 

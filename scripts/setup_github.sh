@@ -25,5 +25,8 @@ label "subsystem: ship"    "c5def5" "Ship"
 label "subsystem: engines" "c5def5" "Engine outer shapes"
 label "subsystem: ground"  "c5def5" "Launch tower and mount"
 label "subsystem: stack"   "c5def5" "Full stack and interfaces"
+label "subsystem: site"    "c5def5" "Factories, test sites, transport and launch-site buildings"
+label "area: tooling"      "bfdadc" "CI, scripts and build tooling"
+label "tracking"           "0052cc" "Milestone tracking issue"
 
 echo "Done. Discussion categories (Ideas, Q&A, Show and tell…) are set in the repository's Discussions settings."

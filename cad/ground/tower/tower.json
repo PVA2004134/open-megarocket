@@ -1,0 +1,792 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_height",
+    "expression": "146000 mm",
+    "comment": "reference: tower.height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_lightning_rod_height",
+    "expression": "8000 mm",
+    "comment": "reference (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_width",
+    "expression": "12000 mm",
+    "comment": "reference: tower.width (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_offset",
+    "expression": "22000 mm",
+    "comment": "reference: tower.offset (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_section_count",
+    "expression": "10",
+    "comment": "reference (PROVISIONAL)",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "launch_mount_height",
+    "expression": "22000 mm",
+    "comment": "reference (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "launch_mount_width",
+    "expression": "26000 mm",
+    "comment": "reference (PROVISIONAL)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_column",
+    "expression": "1500 mm",
+    "comment": "PROVISIONAL: corner column size"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_top_platform",
+    "expression": "2000 mm",
+    "comment": "PROVISIONAL: top platform thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_section_height",
+    "expression": "(tower_height - tower_lightning_rod_height - tower_top_platform) / tower_section_count",
+    "comment": "derived"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chopstick_depth",
+    "expression": "3500 mm",
+    "comment": "PROVISIONAL: arm truss depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chopstick_width",
+    "expression": "2500 mm",
+    "comment": "PROVISIONAL: arm width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chopstick_clearance",
+    "expression": "750 mm",
+    "comment": "PROVISIONAL: gap between an arm and the booster hull"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Tower column 1",
+    "length": "tower_column",
+    "width": "tower_column",
+    "height": "tower_height - tower_lightning_rod_height - tower_top_platform",
+    "corner": [
+     "tower_offset - tower_width / 2",
+     "-tower_width / 2",
+     "-launch_mount_height"
+    ],
+    "body_name": "Tower",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Tower column 2",
+    "length": "tower_column",
+    "width": "tower_column",
+    "height": "tower_height - tower_lightning_rod_height - tower_top_platform",
+    "corner": [
+     "tower_offset + tower_width / 2 - tower_column",
+     "-tower_width / 2",
+     "-launch_mount_height"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Tower column 3",
+    "length": "tower_column",
+    "width": "tower_column",
+    "height": "tower_height - tower_lightning_rod_height - tower_top_platform",
+    "corner": [
+     "tower_offset + tower_width / 2 - tower_column",
+     "tower_width / 2 - tower_column",
+     "-launch_mount_height"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Tower column 4",
+    "length": "tower_column",
+    "width": "tower_column",
+    "height": "tower_height - tower_lightning_rod_height - tower_top_platform",
+    "corner": [
+     "tower_offset - tower_width / 2",
+     "tower_width / 2 - tower_column",
+     "-launch_mount_height"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Girt X-",
+    "length": "900 mm",
+    "width": "tower_width",
+    "height": "900 mm",
+    "center": [
+     "tower_offset - (tower_width / 2 - tower_column / 2)",
+     0,
+     "-launch_mount_height + 450 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace X- 1",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset - (tower_width / 2 - tower_column / 2)",
+     "-(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     0,
+     "(tower_width - tower_column) / 1 mm",
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace X- 2",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset - (tower_width / 2 - tower_column / 2)",
+     "(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     0,
+     "-(tower_width - tower_column) / 1 mm",
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Girt X+",
+    "length": "900 mm",
+    "width": "tower_width",
+    "height": "900 mm",
+    "center": [
+     "tower_offset + (tower_width / 2 - tower_column / 2)",
+     0,
+     "-launch_mount_height + 450 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace X+ 1",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset + (tower_width / 2 - tower_column / 2)",
+     "-(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     0,
+     "(tower_width - tower_column) / 1 mm",
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace X+ 2",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset + (tower_width / 2 - tower_column / 2)",
+     "(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     0,
+     "-(tower_width - tower_column) / 1 mm",
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Girt Y-",
+    "length": "tower_width",
+    "width": "900 mm",
+    "height": "900 mm",
+    "center": [
+     "tower_offset",
+     "-(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 450 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace Y- 1",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset - (tower_width / 2 - tower_column / 2)",
+     "-(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     "(tower_width - tower_column) / 1 mm",
+     0,
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace Y- 2",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset + (tower_width / 2 - tower_column / 2)",
+     "-(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     "-(tower_width - tower_column) / 1 mm",
+     0,
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Girt Y+",
+    "length": "tower_width",
+    "width": "900 mm",
+    "height": "900 mm",
+    "center": [
+     "tower_offset",
+     "(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 450 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace Y+ 1",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset - (tower_width / 2 - tower_column / 2)",
+     "(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     "(tower_width - tower_column) / 1 mm",
+     0,
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Brace Y+ 2",
+    "radius": "300 mm",
+    "height": "sqrt((tower_width - tower_column) * (tower_width - tower_column) + (tower_section_height - 900 mm) * (tower_section_height - 900 mm))",
+    "base": [
+     "tower_offset + (tower_width / 2 - tower_column / 2)",
+     "(tower_width / 2 - tower_column / 2)",
+     "-launch_mount_height + 900 mm"
+    ],
+    "axis": [
+     "-(tower_width - tower_column) / 1 mm",
+     0,
+     "(tower_section_height - 900 mm) / 1 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "name": "Tower sections",
+    "features": [
+     "Girt X-",
+     "Brace X- 1",
+     "Brace X- 2",
+     "Girt X+",
+     "Brace X+ 1",
+     "Brace X+ 2",
+     "Girt Y-",
+     "Brace Y- 1",
+     "Brace Y- 2",
+     "Girt Y+",
+     "Brace Y+ 1",
+     "Brace Y+ 2"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": "tower_section_count",
+    "spacing1": "tower_section_height"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Tower top platform",
+    "length": "tower_width + 2000 mm",
+    "width": "tower_width + 2000 mm",
+    "height": "tower_top_platform",
+    "center": [
+     "tower_offset",
+     0,
+     "-launch_mount_height + tower_height - tower_lightning_rod_height - tower_top_platform / 2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Lightning rod",
+    "radius": "300 mm",
+    "height": "tower_lightning_rod_height",
+    "base": [
+     "tower_offset",
+     0,
+     "-launch_mount_height + tower_height - tower_lightning_rod_height"
+    ],
+    "operation": "join",
+    "targets": [
+     "Tower"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick carriage",
+    "body_name": "Chopsticks",
+    "length": "tower_width + 3000 mm",
+    "width": "tower_width + 3000 mm",
+    "height": "5000 mm",
+    "center": [
+     "tower_offset",
+     0,
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - 2500 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick carriage bore",
+    "length": "tower_width + 400 mm",
+    "width": "tower_width + 400 mm",
+    "height": "5002 mm",
+    "center": [
+     "tower_offset",
+     0,
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - 2500 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Chopsticks"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick arm +Y",
+    "length": "tower_offset - tower_width / 2 - 1300 mm + vehicle_diameter / 2 + 3500 mm",
+    "width": "chopstick_width",
+    "height": "chopstick_depth",
+    "corner": [
+     "-(vehicle_diameter / 2 + 3500 mm)",
+     "vehicle_diameter / 2 + chopstick_clearance",
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_depth"
+    ],
+    "operation": "join",
+    "targets": [
+     "Chopsticks"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick arm -Y",
+    "length": "tower_offset - tower_width / 2 - 1300 mm + vehicle_diameter / 2 + 3500 mm",
+    "width": "chopstick_width",
+    "height": "chopstick_depth",
+    "corner": [
+     "-(vehicle_diameter / 2 + 3500 mm)",
+     "-(vehicle_diameter / 2 + chopstick_clearance + chopstick_width)",
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_depth"
+    ],
+    "operation": "join",
+    "targets": [
+     "Chopsticks"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Chopstick lattice field",
+    "plane": "XZ"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -7500.0,
+     -62450.0
+    ],
+    "p1": [
+     14000.0,
+     -59750.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.cell_grid",
+   "params": {
+    "name": "Chopstick lattice",
+    "sketch": "Chopstick lattice field",
+    "shape": "square",
+    "size": 1300,
+    "web": 350,
+    "angle": "45 deg",
+    "through_all": true,
+    "direction": "symmetric",
+    "clip": "snap",
+    "targets": [
+     "Chopsticks"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Ship QD arm",
+    "body_name": "Ship QD arm",
+    "length": "tower_offset - tower_width / 2 - vehicle_diameter / 2 + 200 mm",
+    "width": "3000 mm",
+    "height": "3000 mm",
+    "corner": [
+     "vehicle_diameter / 2",
+     "-1500 mm",
+     "booster_length + 1000 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Launch mount deck",
+    "body_name": "Launch mount",
+    "length": "launch_mount_width",
+    "width": "launch_mount_width",
+    "height": "6000 mm",
+    "center": [
+     0,
+     0,
+     "-3000 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Launch mount opening",
+    "radius": "vehicle_diameter / 2 - 500 mm",
+    "height": "6002 mm",
+    "base": [
+     0,
+     0,
+     "-6001 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Launch mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Launch mount leg 1",
+    "length": "5000 mm",
+    "width": "5000 mm",
+    "height": "launch_mount_height - 6000 mm",
+    "center": [
+     "-(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_height + 6000 mm) / 2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Launch mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Launch mount leg 2",
+    "length": "5000 mm",
+    "width": "5000 mm",
+    "height": "launch_mount_height - 6000 mm",
+    "center": [
+     "(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_height + 6000 mm) / 2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Launch mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Launch mount leg 3",
+    "length": "5000 mm",
+    "width": "5000 mm",
+    "height": "launch_mount_height - 6000 mm",
+    "center": [
+     "(launch_mount_width / 2 - 2500 mm)",
+     "(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_height + 6000 mm) / 2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Launch mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Launch mount leg 4",
+    "length": "5000 mm",
+    "width": "5000 mm",
+    "height": "launch_mount_height - 6000 mm",
+    "center": [
+     "-(launch_mount_width / 2 - 2500 mm)",
+     "(launch_mount_width / 2 - 2500 mm)",
+     "-(launch_mount_height + 6000 mm) / 2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Launch mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Pad",
+    "body_name": "Pad",
+    "length": "100000 mm",
+    "width": "90000 mm",
+    "height": "10000 mm",
+    "corner": [
+     "-60000 mm",
+     "-45000 mm",
+     "-launch_mount_height - 10000 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Flame trench",
+    "length": "67000 mm",
+    "width": "14000 mm",
+    "height": "8001 mm",
+    "corner": [
+     "-60001 mm",
+     "-7000 mm",
+     "-launch_mount_height - 8000 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Pad"
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Tower",
+     "Ship QD arm"
+    ],
+    "color": "#3a3f45"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Chopsticks"
+    ],
+    "color": "#2b2e33"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Launch mount"
+    ],
+    "color": "#8c9094"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pad"
+    ],
+    "color": "#c2bcae"
+   }
+  }
+ ]
+}

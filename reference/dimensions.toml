@@ -113,3 +113,54 @@ unit = "mm"
 source = "Estimate: V3 fins sit lower than V2 (space.com); needs measuring"
 status = "unverified"
 note = "PROVISIONAL. From the booster top down to the fin centre plane."
+
+# --- Ground systems: Starbase Pad 2 (OLP-2) style tower and launch mount ---
+
+[tower.height]
+value = 146000
+unit = "mm"
+source = "https://en.wikipedia.org/wiki/SpaceX_Starbase: FAA 'no hazard' determination for the 146 m (479 ft) launch tower; Guinness World Records 'Tallest launch tower' 146 m"
+status = "sourced"
+note = "Ground to the top of the lightning rod. Pad 2's tower is reported at the same height as Pad 1's."
+
+[tower.lightning_rod_height]
+value = 8000
+unit = "mm"
+source = "Estimate from photos (Wikimedia Commons, 'SpaceX Starship Superheavy Testing February 2023')"
+status = "unverified"
+note = "PROVISIONAL. Above the tower's top platform."
+
+[tower.width]
+value = 12000
+unit = "mm"
+source = "Estimate from photos: tower face ~1.35x the 9 m booster diameter"
+status = "unverified"
+note = "PROVISIONAL. Square truss footprint, outside of the corner columns."
+
+[tower.offset]
+value = 22000
+unit = "mm"
+source = "Estimate from photos; needs measuring from aerial imagery"
+status = "unverified"
+note = "PROVISIONAL. Vehicle axis to tower centre, along +X."
+
+[tower.section_count]
+value = 10
+unit = "count"
+source = "Estimate from photos; needs counting"
+status = "unverified"
+note = "PROVISIONAL. Stacked truss sections below the top platform."
+
+[pad.launch_mount_height]
+value = 22000
+unit = "mm"
+source = "Estimate from photos; Pad 2 mount is a tall square block over the flame trench (spaceexplored.com, 2025-07-28)"
+status = "unverified"
+note = "PROVISIONAL. Ground to the deck the booster stands on (world z = 0)."
+
+[pad.launch_mount_width]
+value = 26000
+unit = "mm"
+source = "Estimate from photos; Pad 2 mount is square with a central circular opening"
+status = "unverified"
+note = "PROVISIONAL."
